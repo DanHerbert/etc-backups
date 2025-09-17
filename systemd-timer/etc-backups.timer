@@ -1,0 +1,11 @@
+[Unit]
+Description=Periodically fetch etckeeper backups
+After=network-online.target multi-user.target
+
+[Timer]
+Unit=etc-backups.service
+OnBootSec=2m
+OnUnitActiveSec=1h
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,10 @@
+[Unit]
+Description=Fetch etckeeper backups
+After=network-online.target multi-user.target
+ConditionPathExists=!/tmp/etc-backups-service.lock
+
+[Service]
+Type=oneshot
+ExecStartPre=/bin/sh -c 'touch /tmp/etc-backups-service.lock'
+ExecStart=/bin/sh -c "exec $REPO_ROOT/update-all.sh"
+ExecStopPost=/bin/sh -c 'rm /tmp/etc-backups-service.lock'
